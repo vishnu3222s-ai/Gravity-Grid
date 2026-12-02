@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gravity Grid</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="game-container">
+        <h1>Gravity Grid</h1>
+        <p>Switch gravity and move the ball to the goal!</p>
+
+        <div class="game-info">
+            <span>Level: <b id="level">1</b></span>
+            <span>Score: <b id="score">0</b></span>
+            <span>Time: <b id="timer">0</b>s</span>
+        </div>
+
+        <canvas id="gameCanvas" width="600" height="440"></canvas>
+
+        <div class="controls">
+            <button onclick="changeGravity('up')">⬆ UP</button>
+            <div>
+                <button onclick="changeGravity('left')">⬅ LEFT</button>
+                <button onclick="changeGravity('right')">RIGHT ➡</button>
+            </div>
+            <button onclick="changeGravity('down')">⬇ DOWN</button>
+        </div>
+
+        <button class="restart" onclick="restartGame()">Restart Game</button>
+
+        <h3 id="message">Press Start to Play!</h3>
+        <button id="startBtn" onclick="startGame()">Start Game</button>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
