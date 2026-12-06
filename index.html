@@ -2,39 +2,67 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gravity Grid</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10172b">
+    <meta name="description" content="A satisfying little puzzle game. Switch gravity, dodge hazards, and guide the ball to the goal.">
+    <title>Gravity Grid — A gravity-bending puzzle</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <main class="game-shell">
+        <header class="topbar">
+            <a class="brand" href="./" aria-label="Gravity Grid home"><span class="brand-mark" aria-hidden="true">✦</span> GRAVITY GRID</a>
+            <span class="eyebrow">A little puzzle in every direction</span>
+        </header>
 
-    <div class="game-container">
-        <h1>Gravity Grid</h1>
-        <p>Switch gravity and move the ball to the goal!</p>
-
-        <div class="game-info">
-            <span>Level: <b id="level">1</b></span>
-            <span>Score: <b id="score">0</b></span>
-            <span>Time: <b id="timer">0</b>s</span>
-        </div>
-
-        <canvas id="gameCanvas" width="600" height="440" aria-label="Gravity Grid game board"></canvas>
-
-        <div class="controls">
-            <button onclick="changeGravity('up')">⬆ UP</button>
-            <div>
-                <button onclick="changeGravity('left')">⬅ LEFT</button>
-                <button onclick="changeGravity('right')">RIGHT ➡</button>
+        <section class="game-card" aria-labelledby="game-title">
+            <div class="intro">
+                <div>
+                    <p class="eyebrow">THE PUZZLE ARCADE</p>
+                    <h1 id="game-title">Find your <span>way down.</span></h1>
+                    <p class="subtitle">Flip gravity. Find a path. Make it to the portal.</p>
+                </div>
+                <div class="gravity-indicator" aria-live="polite" aria-atomic="true">
+                    <span class="indicator-dot" aria-hidden="true"></span>
+                    <span>Gravity</span>
+                    <strong id="gravityLabel">Down</strong>
+                </div>
             </div>
-            <button onclick="changeGravity('down')">⬇ DOWN</button>
-        </div>
 
-        <button class="restart" onclick="restartGame()">Restart Game</button>
+            <div class="stats" aria-label="Game statistics">
+                <div class="stat"><span>LEVEL</span><strong id="level">01 <small>/ 05</small></strong></div>
+                <div class="stat"><span>SCORE</span><strong id="score">0000</strong></div>
+                <div class="stat"><span>BEST</span><strong id="bestScore">0000</strong></div>
+                <div class="stat"><span>TIME</span><strong id="timer">00:00</strong></div>
+            </div>
 
-        <h3 id="message">Press Start to Play!</h3>
-        <button id="startBtn" onclick="startGame()">Start Game</button>
-    </div>
+            <div class="board-wrap">
+                <canvas id="gameCanvas" width="600" height="440" role="img" aria-label="Gravity Grid puzzle board. Use the direction buttons or arrow keys to move the ball."></canvas>
+                <div class="board-label" aria-hidden="true"><span class="legend-ball"></span> YOU <span class="legend-portal"></span> PORTAL <span class="legend-hazard">✕</span> HAZARD</div>
+            </div>
 
+            <div class="game-controls">
+                <div class="direction-pad" aria-label="Gravity controls">
+                    <button class="direction up" type="button" data-direction="up" aria-label="Set gravity up">↑</button>
+                    <button class="direction left" type="button" data-direction="left" aria-label="Set gravity left">←</button>
+                    <button class="direction down" type="button" data-direction="down" aria-label="Set gravity down">↓</button>
+                    <button class="direction right" type="button" data-direction="right" aria-label="Set gravity right">→</button>
+                </div>
+                <div class="action-controls">
+                    <button id="pauseBtn" class="button button-secondary" type="button" disabled>Pause</button>
+                    <button id="restartBtn" class="button button-secondary" type="button">Restart</button>
+                    <button id="startBtn" class="button button-primary" type="button">Start game <span aria-hidden="true">→</span></button>
+                </div>
+            </div>
+
+            <p id="message" class="message" role="status" aria-live="polite">Ready when you are. Pick a direction and press start.</p>
+        </section>
+
+        <footer class="help-row">
+            <p><span class="keycap">↑</span> <span class="keycap">←</span> <span class="keycap">↓</span> <span class="keycap">→</span> or <span class="keycap">W</span><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span> to switch gravity</p>
+            <p>Slide into a wall to stop. Avoid the red tiles.</p>
+        </footer>
+    </main>
     <script src="game.js"></script>
 </body>
 </html>
