@@ -4,6 +4,14 @@
     box-sizing: border-box;
 }
 
+:root {
+    --primary: #55e6a5;
+    --primary-dark: #32c98b;
+    --panel: #192641;
+    --panel-soft: #293c5c;
+    --text: #cbd5e1;
+}
+
 body {
     font-family: Arial, sans-serif;
     background: linear-gradient(135deg, #10172b, #263b61);
@@ -17,19 +25,19 @@ body {
     max-width: 700px;
     margin: auto;
     padding: 25px;
-    background: #192641;
+    background: var(--panel);
     border-radius: 15px;
     box-shadow: 0 5px 20px #0008;
 }
 
 h1 {
-    color: #55e6a5;
+    color: var(--primary);
     margin-bottom: 10px;
 }
 
 .game-container p {
     margin-bottom: 20px;
-    color: #cbd5e1;
+    color: var(--text);
 }
 
 .game-info {
@@ -37,15 +45,17 @@ h1 {
     justify-content: space-around;
     margin-bottom: 15px;
     padding: 12px;
-    background: #293c5c;
+    background: var(--panel-soft);
     border-radius: 10px;
 }
 
 canvas {
+    display: block;
     width: 100%;
     max-width: 600px;
+    margin: 0 auto;
     background: #0e1930;
-    border: 3px solid #55e6a5;
+    border: 3px solid var(--primary);
     border-radius: 8px;
 }
 
@@ -60,14 +70,19 @@ canvas {
     margin: 5px;
     border: none;
     border-radius: 8px;
-    background: #55e6a5;
+    background: var(--primary);
     color: #102033;
     font-weight: bold;
     cursor: pointer;
 }
 
 button:hover {
-    background: #32c98b;
+    background: var(--primary-dark);
+}
+
+button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
 }
 
 .restart {
@@ -76,10 +91,14 @@ button:hover {
 
 #message {
     margin: 15px;
-    color: #55e6a5;
+    color: var(--primary);
 }
 
 @media(max-width: 480px) {
+    body {
+        padding: 8px;
+    }
+
     .game-container {
         padding: 12px;
     }
@@ -89,6 +108,7 @@ button:hover {
     }
 
     .controls button {
+        min-width: 82px;
         padding: 10px 13px;
     }
 }
